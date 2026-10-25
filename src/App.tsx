@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import ComingSoon from './ComingSoon'
+import Gallery from './Gallery'
 import RadialMenu from './RadialMenu'
 import Toolbar from './Toolbar'
 import { categories } from './categories'
@@ -20,7 +21,9 @@ function App() {
   return (
     <>
       <Toolbar />
-      {category ? (
+      {category?.href === '#gallery' ? (
+        <Gallery category={category} />
+      ) : category ? (
         <ComingSoon key={category.href} category={category} />
       ) : (
         <main className="page home">

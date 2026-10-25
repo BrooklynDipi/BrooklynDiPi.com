@@ -187,6 +187,150 @@ body {
   }
 }
 
+/* Gallery: square tiles that fill as many columns as fit */
+
+.gallery {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 96px 16px 48px; /* clear the fixed toolbar */
+}
+
+.gallery__title {
+  margin: 0 0 24px;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: normal;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.gallery__empty {
+  color: var(--muted);
+  text-align: center;
+}
+
+.gallery__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.gallery__tile {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  background: var(--hover-bg); /* shows while the photo loads */
+  cursor: zoom-in;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* crop to the square, keeping the center */
+    transition: transform 0.3s;
+  }
+  &:hover img {
+    transform: scale(1.04);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+  }
+}
+
+/* Lightbox: full-screen photo viewer, dark in both themes */
+
+.lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 64px 16px;
+  border: none;
+  background: rgba(10, 10, 10, 0.94);
+  color: #f2f0eb;
+
+  &[open] {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    animation: fade-in 0.2s ease;
+  }
+  &::backdrop {
+    background: transparent;
+  }
+
+  .icon-button {
+    position: absolute;
+    color: inherit;
+    --hover-bg: rgba(255, 255, 255, 0.12);
+
+    &:focus-visible {
+      outline-color: currentColor;
+    }
+  }
+}
+
+/* Stop the page behind from scrolling while the lightbox is open */
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox__image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  animation: fade-in 0.25s ease;
+}
+
+.lightbox__count {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-size: 0.9rem;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.lightbox__close {
+  top: 16px;
+  right: 16px;
+}
+
+.lightbox__arrow {
+  top: 50%;
+  translate: 0 -50%;
+  width: 48px;
+  height: 48px;
+
+  .glyph {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.lightbox__arrow--prev {
+  left: 8px;
+}
+
+.lightbox__arrow--next {
+  right: 8px;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Menu: logo on the left (the dot), categories stacked to its right
    (the bar), bowed outward along an arc around the logo */
 
@@ -277,6 +421,19 @@ body {
     a {
       transform-origin: center;
     }
+  }
+  /* Three tight columns, edge to edge, like a phone photo grid.
+     Extra top room because the toolbar wraps onto more lines here. */
+  .gallery {
+    padding: 128px 2px 48px;
+  }
+  .gallery__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  /* Arrows sit over the photo; swiping works too */
+  .lightbox {
+    padding-inline: 0;
   }
 }
 
